@@ -32,14 +32,14 @@ def residual(theta, knots, constrained):
     return partial(pwl, theta, knots, clamp=F_RANGE if constrained else None)
 
 
-def one_step(f, t, x, w):
+def one_step(f, t, x, w, substeps=1):
     """Predict x[:, k+1] from the observed x[:, k], for every trajectory and every k."""
-    return simulate(open_loop(f, w[:, :, None]), x[:, :-1], t[:2])[..., 1, :]
+    return simulate(open_loop(f, w[:, :, None]), x[:, :-1], t[:2], substeps=substeps)[..., 1, :]
 
 
-def rollout(f, t, x, w):
+def rollout(f, t, x, w, substeps=1):
     """Predict the whole trajectory from the observed initial state only."""
-    return simulate(open_loop(f, w), x[:, 0], t)
+    return simulate(open_loop(f, w), x[:, 0], t, substeps=substeps)
 
 
 def rmse(pred, x):
