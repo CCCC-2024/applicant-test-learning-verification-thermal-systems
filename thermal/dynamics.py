@@ -18,11 +18,15 @@ V_MAX = np.array([2.0, 0.2, 0.2])  # v ranges over [0, V_MAX]
 # Certified properties of the true f; it is also nondecreasing.
 F_RANGE = (0.2, 1.4)
 F_LIP = 0.3
+
+
+def kinked(x, level=0.5):
+    """Equal to `level` for x < 0, then rising with the largest allowed slope up to the largest value."""
+    return np.clip(level + F_LIP * np.maximum(x, 0.0), *F_RANGE)
+
+
 # Two functions with these properties, for tests that need a known f: one smooth, one with kinks.
-RESIDUALS = {
-    "smooth": lambda x: 0.8 + 0.6 * np.tanh(0.5 * x),
-    "kinked": lambda x: np.clip(0.5 + 0.3 * np.maximum(x, 0.0), 0.2, 1.4),
-}
+RESIDUALS = {"smooth": lambda x: 0.8 + 0.6 * np.tanh(0.5 * x), "kinked": kinked}
 
 
 def _rhs(matrix, drive, f):
